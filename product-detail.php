@@ -123,9 +123,10 @@ $currency = getCurrency();
                     </p>
                     <?php endif; ?>
 
-                    <?php if (!empty($product['price_1']) && $product['price_1'] > 0): ?>
+                    <?php $displayPrice = !empty($product['price_2']) ? $product['price_2'] : $product['price_1']; ?>
+                    <?php if (!empty($displayPrice) && $displayPrice > 0): ?>
                     <div class="stat-value" style="color: var(--primary-green); margin-bottom: 1.5rem;">
-                        UGX <?php echo number_format($product['price_1']); ?>
+                        UGX <?php echo number_format($displayPrice); ?>
                         <?php if (!empty($product['points']) && $product['points'] > 0): ?>
                         <span style="font-size: 0.85rem; font-weight: 500; color: var(--gray-text); display: block; margin-top: 0.2rem;">
                             <i class="fas fa-star" style="color: #f0ad4e;"></i> <?php echo $product['points']; ?> points
@@ -249,8 +250,9 @@ $currency = getCurrency();
                             </div>
                             <div class="product-body">
                                 <h4><?php echo htmlspecialchars($rp['name']); ?></h4>
-                                <?php if (!empty($rp['price_1']) && $rp['price_1'] > 0): ?>
-                                <div class="product-price">UGX <?php echo number_format($rp['price_1']); ?></div>
+                                <?php $rpPrice = !empty($rp['price_2']) ? $rp['price_2'] : $rp['price_1']; ?>
+                                <?php if (!empty($rpPrice) && $rpPrice > 0): ?>
+                                <div class="product-price">UGX <?php echo number_format($rpPrice); ?></div>
                                 <?php endif; ?>
                             </div>
                         </div>

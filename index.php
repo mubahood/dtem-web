@@ -187,9 +187,10 @@ $teamMembers = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </div>
                         <div class="product-body">
                             <h4><?php echo htmlspecialchars($product['name']); ?></h4>
-                            <?php if (!empty($product['price_1']) && $product['price_1'] > 0): ?>
+                            <?php $displayPrice = !empty($product['price_2']) ? $product['price_2'] : $product['price_1']; ?>
+                            <?php if (!empty($displayPrice) && $displayPrice > 0): ?>
                             <div class="product-price">
-                                UGX <?php echo number_format($product['price_1']); ?>
+                                UGX <?php echo number_format($displayPrice); ?>
                             </div>
                             <?php endif; ?>
                             <?php if (!empty($product['description'])): ?>
